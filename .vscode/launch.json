@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-MsAppempresarialInventarioApplication<ms-appempresarial-inventario>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.appempresarial.ms_appempresarial_inventario.MsAppempresarialInventarioApplication",
+            "projectName": "ms-appempresarial-inventario",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

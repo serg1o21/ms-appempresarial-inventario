@@ -1,0 +1,31 @@
+name: appempresarial
+version: '3'
+
+services:
+  ms-appempresarial-inventario:
+    build: ms-appempresarial-inventario
+    mem_limit: 512m
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:mysql://appempresarial:3306/appempresarial_inventarios?createDatabaseIfNotExist=true&serverTimezone=America/Lima
+      DB_USER_NAME: 
+      DB_PASSWORD: 
+    restart: always
+    depends_on:
+      appempresarial:
+          condition: service_healthy
+  appempresarial:
+    image: mysql:8.0.33
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_USER: 
+      MYSQL_ROOT_PASSWORD: 
+      MYSQL_PASSWORD: 
+      MYSQL_DATABASE: appempresarial_inventarios
+    restart: always
+    healthcheck:
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      timeout: 10s
+      retries: 10
